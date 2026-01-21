@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>жаренный_поедатель</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #000;
+      color: #bfbfbf;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh; /* mobile fix */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(2.2rem, 7vw, 5rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(120deg, #050505, #5b0000, #050505);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: burn 6s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes burn {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* hover только для ПК */
+    @media (hover: hover) {
+      .title:hover {
+        animation: burn 6s ease-in-out infinite, shake 0.15s infinite;
+      }
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0); }
+      25% { transform: translate(1px, -1px); }
+      50% { transform: translate(-1px, 1px); }
+      75% { transform: translate(1px, 1px); }
+      100% { transform: translate(0); }
+    }
+
+    /* ====== SECTION ====== */
+    .section {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .quote {
+      font-size: clamp(1.2rem, 4vw, 2.2rem);
+      letter-spacing: clamp(2px, 1vw, 6px);
+      color: #8a8a8a;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 1.5s ease;
+    }
+
+    .quote.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ====== BUTTON ====== */
+    .soundcloud {
+      text-decoration: none;
+      padding: 14px 36px;
+      border: 1px solid #3a0000;
+      color: #bfbfbf;
+      letter-spacing: 2px;
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .soundcloud::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(90, 0, 0, 0.15);
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    @media (hover: hover) {
+      .soundcloud:hover {
+        color: #fff;
+        box-shadow: 0 0 25px rgba(90, 0, 0, 0.6);
+      }
+
+      .soundcloud:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* ====== BLOOD DROPS ====== */
+    .drop {
+      position: fixed;
+      top: -20px;
+      background: rgba(90, 0, 0, 0.8);
+      border-radius: 60%;
+      animation: fall linear forwards;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="title" id="title">жаренный_поедатель + solloroy</div>
+  </div>
+
+  <div class="section">
+    <div class="quote" id="quote">音は言葉よりも強い</div>
+    <a href="https://soundcloud.com/fimiyar" target="_blank" class="soundcloud">
+      SoundCloud
+    </a>
+  </div>
+
+<script>
+  const quote = document.
+  getElementById('quote');
+  window.addEventListener('scroll', () => {
+    if (quote.getBoundingClientRect().top < window.innerHeight - 100) {
+      quote.classList.add('visible');
+    }
+  });
+
+  const isMobile = window.innerWidth < 768;
+
+  function createDrop() {
+    const drop = document.createElement('div');
+    drop.className = 'drop';
+
+    const width = isMobile ? 4 + Math.random() * 4 : 4 + Math.random() * 6;
+    const height = isMobile ? 14 + Math.random() * 18 : 12 + Math.random() * 24;
+
+    drop.style.width = width + 'px';
+    drop.style.height = height + 'px';
+    drop.style.left = Math.random() * window.innerWidth + 'px';
+    drop.style.animationDuration = (isMobile ? 5 : 4) + Math.random() * 4 + 's';
+    drop.style.opacity = Math.random() * 0.6 + 0.2;
+
+    document.body.appendChild(drop);
+
+    setTimeout(() => drop.remove(), 9000);
+  }
+
+  setInterval(() => {
+    if (Math.random() > (isMobile ? 0.75 : 0.6)) {
+      createDrop();
+    }
+  }, isMobile ? 900 : 700);
+
+  const title = document.getElementById('title');
+  title.addEventListener('click', () => {
+    title.style.textShadow = '2px 0 red, -2px 0 black';
+    setTimeout(() => title.style.textShadow = 'none', 120);
+  });
+</script>
+
+</body>
+</html>
